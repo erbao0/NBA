@@ -1,5 +1,13 @@
 
 from nba_api.stats.endpoints import leaguegamefinder
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.isotonic import IsotonicRegression
+from sklearn.metrics import accuracy_score, log_loss, brier_score_loss
+from xgboost import XGBClassifier
+import joblib
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -132,14 +140,6 @@ for key, value in demo.items():
     print(f"  {key:28s} {value}")
 
 #features are the variables which we will train our model on to predict an outcome of a NBA game.
-
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
-from sklearn.isotonic import IsotonicRegression
-from sklearn.metrics import accuracy_score, log_loss, brier_score_loss
-from xgboost import XGBClassifier
-import joblib
 
 if not Path('training_data.parquet').exists():
     print("Building training set from history... (5-15 min, only runs once)")
@@ -280,8 +280,6 @@ prob_home_wins = float(calibrator.predict([raw])[0]) if use_calibration else flo
 print(f"SA (home) vs NY(away) on 2026-06-11")
 print(f"  P(SA wins): {prob_home_wins:.1%}")
 print(f"  P(NY wins): {1 - prob_home_wins:.1%}")
-
-import matplotlib.pyplot as plt
 
 val_proba = np.asarray(val_proba)
 y_val = np.asarray(y_val)
