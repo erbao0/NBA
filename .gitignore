@@ -3,3 +3,4 @@ __pycache__/
 *.pkl
 games.parquet
 training_data.parquet
+.DS_Store

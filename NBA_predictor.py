@@ -33,7 +33,7 @@ if not Path('games.parquet').exists():
                 all_games.append(df)
                 print(f"  Got {len(df)} rows")
             except Exception as e:
-                print(f"  Error: {e}")
+                raise SystemExit(f"Download failed for {season} {season_type}: {e}")
             time.sleep(1)
 
     games = pd.concat(all_games, ignore_index=True)
@@ -277,7 +277,7 @@ features_df = pd.DataFrame([features])[feature_cols]
 
 raw = model.predict_proba(features_df)[0,1]
 prob_home_wins = float(calibrator.predict([raw])[0]) if use_calibration else float(raw)
-print(f"SA (home) vs NY(away) on 2026-06-11")
+print(f"SA (home) vs NY(away) on 2026-06-13")
 print(f"  P(SA wins): {prob_home_wins:.1%}")
 print(f"  P(NY wins): {1 - prob_home_wins:.1%}")
 
@@ -306,4 +306,5 @@ plt.legend(loc='upper left', fontsize=9)
 plt.xlim(0, 1); plt.ylim(0, 1)
 plt.gca().set_aspect('equal')
 plt.tight_layout()
+plt.savefig('calibration_curve.png', dpi=120)
 plt.show()
